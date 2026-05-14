@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elizabeth Poquiviqui Jimenez | Maquillaje Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-palido: #FADADD;
+            --gris-carbon: #2D2D2D;
+            --oro: #D4AF37;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
+            color: var(--gris-carbon);
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-gold { background-color: var(--oro); }
+        .text-gold { color: var(--oro); }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://lh3.googleusercontent.com/u/0/d/10PDNdwJ4-OAUUc1scVjgxi_vEMIE5ue8');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos del Botón de WhatsApp con Efecto de Conversación */
+        .whatsapp-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .whatsapp-bubble {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-right: 15px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #444;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+            position: relative;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .whatsapp-bubble.show {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .whatsapp-bubble::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 8px solid white;
+        }
+
+        .whatsapp-button {
+            background-color: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .whatsapp-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff3b30;
+            color: white;
+            font-size: 10px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-img {
+            max-height: 50px;
+            width: auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/u/0/d/10PDNdwJ4-OAUUc1scVjgxi_vEMIE5ue8" alt="Logo Elizabeth Poquiviqui" class="logo-img" onerror="this.src='https://via.placeholder.com/150x50?text=Logo+EPJ'">
+                <div class="text-lg font-bold tracking-widest text-gold uppercase hidden sm:block">Elizabeth Professional Makeup Artist</div>
+            </div>
+            <div class="hidden md:flex space-x-6 text-[10px] font-bold uppercase tracking-widest">
+                <a href="#inicio" class="hover:text-gold transition">Inicio</a>
+                <a href="#servicios" class="hover:text-gold transition">Servicios</a>
+                <a href="#acerca" class="hover:text-gold transition">Acerca de mí</a>
+                <a href="#ayuda" class="hover:text-gold transition">Ayuda</a>
+                <a href="#contacto" class="hover:text-gold transition">Contacto</a>
+            </div>
+            <button class="md:hidden text-2xl text-gold">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="h-screen flex items-center justify-center text-center text-white hero-gradient px-4">
+        <div class="max-w-4xl">
+            <div class="mb-6 inline-block p-2 border-2 border-gold rounded-full bg-white/10 backdrop-blur-sm">
+                 <img src="https://lh3.googleusercontent.com/u/0/d/10PDNdwJ4-OAUUc1scVjgxi_vEMIE5ue8" alt="Icono Portada" class="w-20 h-20 rounded-full object-cover shadow-2xl">
+            </div>
+            <h1 class="text-5xl md:text-8xl mb-6 drop-shadow-2xl">Elizabeth Poquiviqui Jimenez</h1>
+            <p class="text-lg md:text-2xl mb-10 font-light italic tracking-widest drop-shadow-md">Maquillaje Profesional que Resalta tu Esencia en Santa Cruz</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="https://wa.me/59163485158" class="bg-gold text-white px-12 py-4 rounded-full font-bold shadow-xl hover:bg-yellow-600 transition-all uppercase tracking-widest text-xs">Agendar Cita Ahora</a>
+                <a href="#servicios" class="bg-white/10 backdrop-blur-md border border-white px-12 py-4 rounded-full font-bold hover:bg-white hover:text-black transition-all uppercase tracking-widest text-xs">Ver Mis Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl mb-4">Mis Especialidades</h2>
+                <div class="h-1 w-20 bg-gold mx-auto"></div>
+                <p class="mt-4 text-gray-500 uppercase tracking-widest text-[10px] font-black">Calidad y Durabilidad Certificada</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg service-card text-center border-t-4 border-gold shadow-sm">
+                    <h3 class="text-2xl mb-4">Maquillaje Blindado</h3>
+                    <p class="text-gray-600 mb-4">Técnica de alta durabilidad resistente al agua y al clima húmedo de Santa Cruz. Especial para eventos de larga duración.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg service-card text-center border-t-4 border-gold shadow-sm">
+                    <h3 class="text-2xl mb-4">Glam & 3D</h3>
+                    <p class="text-gray-600 mb-4">Transformación total con técnicas de contorno avanzado, iluminación estratégica y relieve de impacto.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg service-card text-center border-t-4 border-gold shadow-sm">
+                    <h3 class="text-2xl mb-4">Full Color</h3>
+                    <p class="text-gray-600 mb-4">Diseños artísticos y explosión de pigmentos para quienes buscan ser el centro de atención.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg service-card text-center border-t-4 border-gold shadow-sm">
+                    <h3 class="text-2xl mb-4">Maquillaje Social</h3>
+                    <p class="text-gray-600 mb-4">Elegancia natural y sofisticada para cenas, eventos corporativos o fiestas de graduación.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg service-card text-center border-t-4 border-gold shadow-sm">
+                    <h3 class="text-2xl mb-4">Sencillo / Diario</h3>
+                    <p class="text-gray-600 mb-4">Un toque de frescura que resalta tu belleza natural de forma sutil pero impecable.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg service-card text-center border-t-4 border-gold flex items-center justify-center shadow-sm italic text-gold font-semibold uppercase tracking-widest text-xs">
+                    Técnicas Internacionales
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acerca de mí -->
+    <section id="acerca" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-16">
+            <div class="w-full md:w-1/2 relative">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-gold rounded-2xl -z-10 translate-x-2 translate-y-2 opacity-30"></div>
+                <img src="https://lh3.googleusercontent.com/u/0/d/10PDNdwJ4-OAUUc1scVjgxi_vEMIE5ue8" alt="Elizabeth Portafolio" class="rounded-2xl shadow-2xl w-full object-cover h-[550px]">
+            </div>
+            <div class="w-full md:w-1/2">
+                <h2 class="text-4xl mb-8">El Arte detrás del Maquillaje</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    Soy <strong>Elizabeth Poquiviqui Jimenez</strong>. Para mí, cada rostro es un lienzo único donde la técnica y la creatividad se unen para empoderar a la mujer.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                    Mi especialidad en <strong>Maquillaje Blindado</strong> nace de la necesidad de ofrecer un servicio que soporte el clima de Santa Cruz, permitiéndote disfrutar de tu momento sin preocupaciones de retoques constantes.
+                </p>
+                <div class="flex items-center gap-8">
+                    <div class="text-center">
+                        <span class="block text-4xl font-bold text-gold">100%</span>
+                        <span class="text-[10px] uppercase font-black text-gray-400 tracking-widest">Resistente</span>
+                    </div>
+                    <div class="h-12 w-px bg-gray-200"></div>
+                    <div class="text-center">
+                        <span class="block text-4xl font-bold text-gold">Premium</span>
+                        <span class="text-[10px] uppercase font-black text-gray-400 tracking-widest">Productos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ayuda / FAQ -->
+    <section id="ayuda" class="py-20 bg-pink-50/20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl mb-12">Preguntas Frecuentes</h2>
+            <div class="space-y-4 text-left">
+                <details class="bg-white p-6 rounded-xl shadow-sm group border border-gray-100">
+                    <summary class="font-bold cursor-pointer list-none flex justify-between items-center text-lg uppercase tracking-tight">
+                        ¿Cómo aseguras que el maquillaje dure tanto?
+                        <span class="text-gold group-open:rotate-180 transition-transform font-bold text-sm">▼</span>
+                    </summary>
+                    <p class="mt-4 text-gray-600 leading-relaxed italic border-l-4 border-gold pl-4">Utilizo la técnica de "Blindaje" que incluye capas de sellado especiales y productos de alta gama que no se transfieren y resisten sudor y lágrimas.</p>
+                </details>
+                <details class="bg-white p-6 rounded-xl shadow-sm group border border-gray-100">
+                    <summary class="font-bold cursor-pointer list-none flex justify-between items-center text-lg uppercase tracking-tight">
+                        ¿Atiendes los fines de semana?
+                        <span class="text-gold group-open:rotate-180 transition-transform font-bold text-sm">▼</span>
+                    </summary>
+                    <p class="mt-4 text-gray-600 leading-relaxed italic border-l-4 border-gold pl-4">Sí, los fines de semana son mis días de mayor demanda. Recomiendo reservar con tiempo para asegurar tu espacio en sábados y domingos.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-16 items-start">
+                <div class="md:w-1/3">
+                    <h2 class="text-4xl mb-8">Reserva tu Cita</h2>
+                    <p class="text-gray-600 mb-10 leading-relaxed italic">"Tu belleza, mi mayor inspiración."</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-5 p-5 bg-gray-50 rounded-2xl border border-gray-100">
+                            <span class="bg-gold text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-md">📱</span>
+                            <div>
+                                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">WhatsApp</p>
+                                <p class="text-xl font-bold">63485158</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-5 p-5 bg-gray-50 rounded-2xl border border-gray-100">
+                            <span class="bg-gold text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-md">📍</span>
+                            <div>
+                                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Ubicación</p>
+                                <p class="text-xl font-bold">Santa Cruz, Bolivia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 bg-white shadow-2xl p-10 rounded-3xl border border-gray-50 relative overflow-hidden">
+                    <form id="appointmentForm" onsubmit="sendWhatsApp(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-3">Nombre Completo</label>
+                                <input type="text" id="formName" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:border-gold outline-none transition-all font-semibold" placeholder="Nombre y Apellido" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-3">Fecha deseada</label>
+                                <input type="date" id="formDate" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:border-gold outline-none transition-all font-semibold">
+                            </div>
+                        </div>
+                        <div class="mb-8">
+                            <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-3">Servicio de interés</label>
+                            <select id="formService" class="w-full p-4 bg-gray-50 border border-transparent rounded-xl focus:border-gold outline-none transition-all font-semibold">
+                                <option>Maquillaje Blindado</option>
+                                <option>Glam & 3D Effect</option>
+                                <option>Maquillaje Social Premium</option>
+                                <option>Curso Personalizado</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-gold text-white py-5 rounded-2xl font-bold shadow-xl hover:bg-yellow-600 hover:scale-[1.01] active:scale-[0.99] transition-all uppercase tracking-widest text-sm flex items-center justify-center gap-3">
+                            <span>Enviar Solicitud de Cita</span>
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.4-8.6-44.6-27.5-16.4-14.7-27.5-32.8-30.7-38.3-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.5 5.5-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.6 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gris-carbon text-white py-16 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <img src="https://lh3.googleusercontent.com/u/0/d/10PDNdwJ4-OAUUc1scVjgxi_vEMIE5ue8" alt="Logo Elizabeth Footer" class="logo-img mx-auto mb-6 hover:scale-110 transition cursor-pointer" onerror="this.src='https://via.placeholder.com/150x50?text=Logo+EPJ'">
+            <h3 class="text-gold font-bold text-2xl mb-2 tracking-[0.2em] uppercase">Elizabeth Professional Makeup Artist</h3>
+            <p class="text-gray-400 text-xs mb-8 italic tracking-widest">Santa Cruz de la Sierra · Bolivia</p>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest opacity-50">© 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp Dinámico -->
+    <div class="whatsapp-container" id="whatsappContainer">
+        <div class="whatsapp-bubble" id="whatsappBubble">
+            ¡Hola! Soy Elizabeth ✨ ¿En qué puedo ayudarte?
+        </div>
+        <a href="https://wa.me/59163485158" target="_blank" class="whatsapp-button">
+            <div class="whatsapp-badge">1</div>
+            <svg viewBox="0 0 448 512" width="30" height="30" fill="white">
+                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.4-8.6-44.6-27.5-16.4-14.7-27.5-32.8-30.7-38.3-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.5 5.5-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.6 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        // Función para procesar el formulario y enviar a WhatsApp
+        function sendWhatsApp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('formName').value;
+            const date = document.getElementById('formDate').value;
+            const service = document.getElementById('formService').value;
+            const phone = "59163485158";
+            
+            let message = `Hola Elizabeth! ✨ Me gustaría agendar una cita.%0A%0A`;
+            message += `👤 *Nombre:* ${name}%0A`;
+            if(date) message += `📅 *Fecha:* ${date}%0A`;
+            message += `💄 *Servicio:* ${service}%0A%0A`;
+            message += `¿Podrías confirmarme disponibilidad? Gracias!`;
+            
+            const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = function() {
+            // Mostrar la burbuja después de 3 segundos
+            setTimeout(() => {
+                const bubble = document.getElementById('whatsappBubble');
+                if(bubble) bubble.classList.add('show');
+            }, 3000);
+            
+            // Ocultar burbuja al scrollear
+            window.addEventListener('scroll', function() {
+                if(window.scrollY > 500) {
+                    const bubble = document.getElementById('whatsappBubble');
+                    if(bubble) bubble.classList.remove('show');
+                }
+            });
+        };
+    </script>
+
+</body>
+</html>
